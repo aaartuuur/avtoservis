@@ -1,0 +1,101 @@
+openapi: 3.1.0
+info:
+  title: АвтоСервис-Онлайн. Окружение С0
+  description: Каркас окружения. Не реализация пользовательских историй С1–С4. Данные
+    синтетические. Чтение демоданных без авторизации, только локально.
+  version: 0.1.0
+paths:
+  /health:
+    get:
+      summary: Health
+      operationId: health_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+  /api/demo/summary:
+    get:
+      summary: Summary
+      operationId: summary_api_demo_summary_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Counts'
+  /api/demo/services:
+    get:
+      summary: Services
+      operationId: services_api_demo_services_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /api/demo/orders:
+    get:
+      summary: Orders
+      operationId: orders_api_demo_orders_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+components:
+  schemas:
+    Counts:
+      properties:
+        clients:
+          type: integer
+          title: Clients
+        cars:
+          type: integer
+          title: Cars
+        bays:
+          type: integer
+          title: Bays
+        orders:
+          type: integer
+          title: Orders
+        roles:
+          items:
+            type: string
+          type: array
+          title: Roles
+        statuses:
+          additionalProperties:
+            type: integer
+          type: object
+          title: Statuses
+      type: object
+      required:
+      - clients
+      - cars
+      - bays
+      - orders
+      - roles
+      - statuses
+      title: Counts
+    Health:
+      properties:
+        status:
+          type: string
+          title: Status
+        database:
+          type: string
+          title: Database
+        phase:
+          type: string
+          title: Phase
+      type: object
+      required:
+      - status
+      - database
+      - phase
+      title: Health
