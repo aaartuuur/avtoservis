@@ -1,0 +1,42 @@
+{
+  "DEMO0000000000001": {
+    "model": "Lada Vesta",
+    "year": 2021
+  },
+  "DEMO0000000000002": {
+    "model": "Kia Rio",
+    "year": 2022
+  },
+  "DEMO0000000000003": {
+    "model": "Hyundai Solaris",
+    "year": 2023
+  },
+  "DEMO0000000000004": {
+    "model": "Renault Logan",
+    "year": 2024
+  },
+  "DEMO0000000000005": {
+    "model": "Skoda Octavia",
+    "year": 2025
+  },
+  "DEMO0000000000006": {
+    "model": "Lada Vesta",
+    "year": 2020
+  },
+  "DEMO0000000000007": {
+    "model": "Kia Rio",
+    "year": 2021
+  },
+  "DEMO0000000000008": {
+    "model": "Hyundai Solaris",
+    "year": 2022
+  },
+  "DEMO0000000000009": {
+    "model": "Renault Logan",
+    "year": 2023
+  },
+  "DEMO0000000000010": {
+    "model": "Skoda Octavia",
+    "year": 2024
+  }
+}

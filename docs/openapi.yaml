@@ -1,9 +1,8 @@
 openapi: 3.1.0
 info:
-  title: АвтоСервис-Онлайн. Окружение С0
-  description: Каркас окружения. Не реализация пользовательских историй С1–С4. Данные
-    синтетические. Чтение демоданных без авторизации, только локально.
-  version: 0.1.0
+  title: АвтоСервис-Онлайн. Итерация 1
+  description: Учебный прототип С1. Код входа показывается в интерфейсе, без SMS.
+  version: 0.2.0
 paths:
   /health:
     get:
@@ -47,8 +46,441 @@ paths:
           content:
             application/json:
               schema: {}
+  /api/auth/request-code:
+    post:
+      summary: Request Code
+      operationId: request_code_api_auth_request_code_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PhoneIn'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/auth/verify:
+    post:
+      summary: Verify
+      operationId: verify_api_auth_verify_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyIn'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/auth/me:
+    get:
+      summary: Me
+      operationId: me_api_auth_me_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /api/auth/logout:
+    post:
+      summary: Logout
+      operationId: logout_api_auth_logout_post
+      responses:
+        '204':
+          description: Successful Response
+  /api/cars:
+    get:
+      summary: Cars
+      operationId: cars_api_cars_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+    post:
+      summary: Create Car
+      operationId: create_car_api_cars_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CarIn'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/vin/{vin}:
+    get:
+      summary: Vin Lookup
+      operationId: vin_lookup_api_vin__vin__get
+      parameters:
+      - name: vin
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Vin
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/slots:
+    get:
+      summary: Slots
+      operationId: slots_api_slots_get
+      parameters:
+      - name: day
+        in: query
+        required: true
+        schema:
+          type: string
+          format: date
+          title: Day
+      - name: service_id
+        in: query
+        required: true
+        schema:
+          type: integer
+          title: Service Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/bookings:
+    get:
+      summary: Bookings
+      operationId: bookings_api_bookings_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+    post:
+      summary: Book
+      operationId: book_api_bookings_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookingIn'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/staff/reference:
+    get:
+      summary: Reference
+      operationId: reference_api_staff_reference_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /api/bookings/{booking_id}/order:
+    post:
+      summary: Make Order
+      operationId: make_order_api_bookings__booking_id__order_post
+      parameters:
+      - name: booking_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Booking Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssignIn'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/orders:
+    get:
+      summary: Orders
+      operationId: orders_api_orders_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /api/orders/{order_id}:
+    get:
+      summary: Order Detail
+      operationId: order_detail_api_orders__order_id__get
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Order Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/orders/{order_id}/history:
+    get:
+      summary: History
+      operationId: history_api_orders__order_id__history_get
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Order Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/status-model:
+    get:
+      summary: Status Model
+      operationId: status_model_api_status_model_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /api/orders/{order_id}/status:
+    post:
+      summary: Change Status
+      operationId: change_status_api_orders__order_id__status_post
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Order Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransitionIn'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/orders/{order_id}/planned-date:
+    post:
+      summary: Planned Date
+      operationId: planned_date_api_orders__order_id__planned_date_post
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Order Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlannedDateIn'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/orders/{order_id}/date-history:
+    get:
+      summary: Date History
+      operationId: date_history_api_orders__order_id__date_history_get
+      parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Order Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
 components:
   schemas:
+    AssignIn:
+      properties:
+        bay_id:
+          type: integer
+          exclusiveMinimum: 0.0
+          title: Bay Id
+        mechanic_id:
+          type: integer
+          exclusiveMinimum: 0.0
+          title: Mechanic Id
+      type: object
+      required:
+      - bay_id
+      - mechanic_id
+      title: AssignIn
+    BookingIn:
+      properties:
+        service_id:
+          type: integer
+          exclusiveMinimum: 0.0
+          title: Service Id
+        car_id:
+          type: integer
+          exclusiveMinimum: 0.0
+          title: Car Id
+        day:
+          type: string
+          format: date
+          title: Day
+        at:
+          type: string
+          pattern: ^\d{2}:00$
+          title: At
+        complaint:
+          type: string
+          maxLength: 500
+          title: Complaint
+          default: ''
+        consent:
+          type: boolean
+          title: Consent
+        request_key:
+          type: string
+          maxLength: 64
+          minLength: 16
+          title: Request Key
+      type: object
+      required:
+      - service_id
+      - car_id
+      - day
+      - at
+      - consent
+      - request_key
+      title: BookingIn
+    CarIn:
+      properties:
+        model:
+          type: string
+          maxLength: 100
+          minLength: 2
+          title: Model
+        vin:
+          type: string
+          pattern: ^[A-Za-z0-9]{17}$
+          title: Vin
+      type: object
+      required:
+      - model
+      - vin
+      title: CarIn
     Counts:
       properties:
         clients:
@@ -82,6 +514,15 @@ components:
       - roles
       - statuses
       title: Counts
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
     Health:
       properties:
         status:
@@ -99,3 +540,73 @@ components:
       - database
       - phase
       title: Health
+    PhoneIn:
+      properties:
+        phone:
+          type: string
+          maxLength: 30
+          title: Phone
+      type: object
+      required:
+      - phone
+      title: PhoneIn
+    PlannedDateIn:
+      properties:
+        day:
+          type: string
+          format: date
+          title: Day
+      type: object
+      required:
+      - day
+      title: PlannedDateIn
+    TransitionIn:
+      properties:
+        status:
+          type: string
+          title: Status
+      type: object
+      required:
+      - status
+      title: TransitionIn
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+        input:
+          title: Input
+        ctx:
+          type: object
+          title: Context
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+    VerifyIn:
+      properties:
+        challenge_id:
+          type: string
+          maxLength: 64
+          title: Challenge Id
+        code:
+          type: string
+          pattern: ^\d{6}$
+          title: Code
+      type: object
+      required:
+      - challenge_id
+      - code
+      title: VerifyIn

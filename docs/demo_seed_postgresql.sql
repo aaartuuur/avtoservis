@@ -36,6 +36,7 @@ INSERT INTO cars (id, owner_id, vin, model) VALUES (8, 8, 'DEMO0000000000008', '
 INSERT INTO cars (id, owner_id, vin, model) VALUES (9, 9, 'DEMO0000000000009', 'Renault Logan');
 INSERT INTO cars (id, owner_id, vin, model) VALUES (10, 10, 'DEMO0000000000010', 'Skoda Octavia');
 SELECT setval(pg_get_serial_sequence('cars', 'id'), COALESCE(MAX(id), 1), COUNT(*) > 0) FROM cars;
+SELECT setval(pg_get_serial_sequence('bookings', 'id'), COALESCE(MAX(id), 1), COUNT(*) > 0) FROM bookings;
 INSERT INTO orders (id, car_id, mechanic_id, bay_id, status, complaint, created_at) VALUES (1, 1, 13, 1, 'Принят', 'Проверить подвеску. Демонстрационный заказ.', '2026-10-20 10:00:00');
 INSERT INTO orders (id, car_id, mechanic_id, bay_id, status, complaint, created_at) VALUES (2, 2, 12, 2, 'В работе', 'Проверить подвеску. Демонстрационный заказ.', '2026-10-20 11:00:00');
 INSERT INTO orders (id, car_id, mechanic_id, bay_id, status, complaint, created_at) VALUES (3, 3, 13, 3, 'Ожидает согласования', 'Проверить подвеску. Демонстрационный заказ.', '2026-10-20 12:00:00');
@@ -99,6 +100,7 @@ INSERT INTO messages (id, order_id, author_id, body) VALUES (18, 18, 11, 'Фот
 INSERT INTO messages (id, order_id, author_id, body) VALUES (19, 19, 11, 'Фото и смета подготовлены для демонстрации.');
 INSERT INTO messages (id, order_id, author_id, body) VALUES (20, 20, 11, 'Фото и смета подготовлены для демонстрации.');
 SELECT setval(pg_get_serial_sequence('messages', 'id'), COALESCE(MAX(id), 1), COUNT(*) > 0) FROM messages;
+SELECT setval(pg_get_serial_sequence('order_date_events', 'id'), COALESCE(MAX(id), 1), COUNT(*) > 0) FROM order_date_events;
 INSERT INTO status_events (id, order_id, status, at) VALUES (1, 1, 'Принят', '2026-10-20 10:00:00');
 INSERT INTO status_events (id, order_id, status, at) VALUES (2, 2, 'В работе', '2026-10-20 11:00:00');
 INSERT INTO status_events (id, order_id, status, at) VALUES (3, 3, 'Ожидает согласования', '2026-10-20 12:00:00');

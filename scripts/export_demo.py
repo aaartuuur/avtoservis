@@ -20,7 +20,8 @@ with engine.connect() as c:
             statement = insert(table).values(**row).compile(
                 dialect=postgresql.dialect(), compile_kwargs={'literal_binds': True})
             statements.append(str(statement) + ';')
-        statements.append(f"SELECT setval(pg_get_serial_sequence('{table.name}', 'id'), COALESCE(MAX(id), 1), COUNT(*) > 0) FROM {table.name};")
+        if 'id' in table.c and table.c.id.type.python_type is int:
+            statements.append(f"SELECT setval(pg_get_serial_sequence('{table.name}', 'id'), COALESCE(MAX(id), 1), COUNT(*) > 0) FROM {table.name};")
 statements.append('COMMIT;')
 (root / 'docs/demo_seed_postgresql.sql').write_text('\n'.join(statements), encoding='utf-8')
 folder = root / 'stubs'
